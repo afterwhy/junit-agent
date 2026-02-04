@@ -1,5 +1,5 @@
 .venv/
 .idea/
 *.iml
-examples/java-app/src/test
+examples/java-app/src/test/java/org/example/MyServiceTest.java
 build/

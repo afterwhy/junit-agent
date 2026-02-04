@@ -1,3 +1,4 @@
+import xml.etree.ElementTree as ET
 import argparse
 import subprocess
 import requests
@@ -19,6 +20,13 @@ def parse_args():
         "--java-file",
         required=True,
         help="Path to Java source file"
+    )
+
+    parser.add_argument(
+        "--verbose",
+        "-v",
+        action='store_true',
+        help="Extended output"
     )
 
     return parser.parse_args()
@@ -83,7 +91,7 @@ Rules:
 - Valid Java code only
 - No markdown
 - No explanations
-- Only fixed code of full file
+- only fixed code of full file
 
 Original Java class:
 {java_code}
@@ -91,6 +99,39 @@ Original Java class:
 Broken tests:
 {broken_tests}
 """
+
+def build_coverage_fix_prompt(
+    java_code: str,
+    existing_tests: str,
+    uncovered_methods: list[str]
+) -> str:
+    methods = ", ".join(uncovered_methods)
+
+    return f"""
+The existing tests pass, but coverage is insufficient.
+
+Uncovered methods:
+{methods}
+
+Extend the tests to cover these methods.
+
+Rules:
+- JUnit 5
+- Valid Java only
+- No markdown
+- Do not remove existing tests
+- Add new test cases where needed
+- Only code of full file
+
+
+
+Java class:
+{java_code}
+
+Existing tests:
+{existing_tests}
+"""
+
 
 def extract_package(java_code: str) -> str:
     for line in java_code.splitlines():
@@ -109,18 +150,46 @@ def test_path_for(
     test_root.mkdir(parents=True, exist_ok=True)
     return test_root / f"{class_name}Test.java"
 
-def run_gradle_tests(project_root: Path) -> tuple[bool, str]:
+def run_gradle_tests_with_coverage(project_root: Path, print_output: bool) -> tuple[bool, str]:
     result = subprocess.run(
-        [f"{project_root}/gradlew.bat", "test"],
+        [f"{project_root}/gradlew.bat", "test", "jacocoTestReport"],
         cwd=project_root,
         capture_output=True,
         text=True
     )
 
     output = result.stdout + "\n" + result.stderr
+    if print_output:
+        print(output)
     success = result.returncode == 0
 
     return success, output
+
+def extract_uncovered_methods(project_root: Path, class_name: str) -> list[str]:
+    report = project_root / "build/reports/jacoco/test/jacocoTestReport.xml"
+    if not report.exists():
+        return []
+
+    tree = ET.parse(report)
+    root = tree.getroot()
+
+    uncovered = []
+
+    for package in root.findall(".//package"):
+        for clazz in package.findall("class"):
+            if not clazz.attrib["name"].endswith(class_name):
+                continue
+
+            for method in clazz.findall("method"):
+                counters = method.findall("counter")
+                for c in counters:
+                    if c.attrib["type"] == "INSTRUCTION":
+                        missed = int(c.attrib["missed"])
+                        if missed > 0:
+                            uncovered.append(method.attrib["name"])
+
+    return list(set(uncovered))
+
 
 def extract_gradle_errors(gradle_output: str) -> str:
     lines = gradle_output.splitlines()
@@ -169,6 +238,7 @@ def main():
 
     project_root = Path(args.project_root).resolve()
     java_file = Path(args.java_file).resolve()
+    verbose = args.verbose
 
     if not project_root.exists():
         raise RuntimeError("Project root does not exist")
@@ -202,20 +272,33 @@ def main():
         test_file.write_text(tests_code, encoding="utf-8")
         print(f"💾 Written: {test_file}")
 
-        success, gradle_output = run_gradle_tests(project_root)
+        success, gradle_output = run_gradle_tests_with_coverage(project_root, verbose)
 
-        if success:
-            print("✅ Gradle tests passed")
-            return
+        if not success:
+            gradle_errors = extract_gradle_errors(gradle_output)
+            print("❌ gradle failed, retrying...")
 
-        gradle_errors = extract_gradle_errors(gradle_output)
-        print("❌ Gradle failed, retrying...")
+            prompt = build_gradle_fix_prompt(
+                    java_code,
+                    tests_code,
+                    gradle_errors
+            )
 
-        prompt = build_gradle_fix_prompt(
-            java_code,
-            tests_code,
-            gradle_errors
-        )
+        else:
+            uncovered = extract_uncovered_methods(project_root, class_name)
+            
+            if not uncovered:
+                print("✅ Coverage is sufficient")
+                return
+            
+            print("📊 Uncovered methods:", uncovered)
+            
+            prompt = build_coverage_fix_prompt(
+                java_code,
+                tests_code,
+                uncovered
+            )
+
 
     print("🔥 Failed after retries")
 
