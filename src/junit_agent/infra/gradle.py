@@ -3,7 +3,6 @@ from pathlib import Path
 
 
 def run_gradle_tests(project_root: Path, verbose: bool):
-    print(f"project root: {project_root}, verbose: {verbose}")
     result = subprocess.run(
         [str(project_root / "gradlew.bat"), "test", "jacocoTestReport"],
         cwd=project_root,
