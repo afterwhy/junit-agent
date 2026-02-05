@@ -6,11 +6,7 @@ Gradle errors:
 Fix the tests.
 
 Rules:
-- JUnit 5
-- Valid Java only
-- NO markdown
-- NO explanations 
-- Full file with code only 
+{{ common_rules }}
 
 Java class:
 {{ java_code }}

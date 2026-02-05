@@ -19,19 +19,13 @@ def main():
     global SETTINGS
 
     args = parse_args()
-    print(SETTINGS)
-    # SETTINGS = {
-    #     **SETTINGS,    
-    #     "root_dir": Path(args.project_root).resolve(),
-    #     "verbose": args.verbose
-    # }
-
     SETTINGS["root_dir"] = Path(args.project_root).resolve()
     SETTINGS["verbose"] = args.verbose
-    print(SETTINGS)
 
     java_file = Path(args.java_file).resolve()
     java_code = java_file.read_text(encoding="utf-8")
+
+    print(f"Running junit agent on file {java_file} with following settings: {SETTINGS}")
 
     state: AgentState = {
         "java_code": java_code,

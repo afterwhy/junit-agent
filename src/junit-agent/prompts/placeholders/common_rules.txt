@@ -1,0 +1,7 @@
+- JUnit 5
+- Mockito only if needed
+- Cover edge cases
+- Valid Java only
+- NO markdown
+- NO explanations
+- Full file with java code only
