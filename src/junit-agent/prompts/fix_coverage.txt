@@ -1,0 +1,20 @@
+Tests pass but coverage is insufficient.
+
+Uncovered methods:
+{{ methods }}
+
+Extend tests to cover them.
+
+Rules:
+- JUnit 5
+- Valid Java only
+- NO markdown
+- NO explanations
+- Do NOT remove existing tests
+- Full file with java code only
+
+Java class:
+{{ java_code }}
+
+Existing tests:
+{{ tests }}
