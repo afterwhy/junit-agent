@@ -1,0 +1,13 @@
+[project]
+name = "junit-agent"
+version = "0.1.0"
+requires-python = ">=3.10"
+
+dependencies = [
+    "langgraph",
+    "langchain-core",
+    "requests",
+]
+
+# [tool.setuptools]
+# packages = ["junit_agent"]
