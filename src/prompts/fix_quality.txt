@@ -1,0 +1,16 @@
+Improve the following JUnit 5 tests based on review feedback.
+
+Rules:
+{{ common_rules }}
+
+## Issues
+{{ issues }}
+
+## Suggestions
+{{ suggestions }}
+
+## Original tests
+{{ tests_code }}
+
+## Java class
+{{ java_code }}
