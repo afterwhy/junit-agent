@@ -1,4 +1,5 @@
 from typing import TypedDict, List, Optional
+from infra.gradle import GradleBuildOutcome
 
 
 class AgentState(TypedDict):
@@ -9,7 +10,8 @@ class AgentState(TypedDict):
     prompt: str
     tests_code: Optional[str]
 
-    gradle_ok: bool
+    gradle_outcome: GradleBuildOutcome
     gradle_output: Optional[str]
+    gradle_errors: Optional[str]
 
     uncovered_methods: List[str]

@@ -2,8 +2,12 @@ You are a senior Java developer.
 
 Write high-quality JUnit 5 tests.
 
-Rules:
+## Rules:
+
 {{ common_rules }}
 
-Java class:
+## Java class:
+
+```java
 {{ java_code }}
+```

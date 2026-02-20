@@ -1,15 +1,23 @@
-The tests failed to compile or run.
+The tests failed to compile or run. Fix the tests.
 
-Gradle errors:
+## Gradle errors:
+
+```
 {{ errors }}
+```
 
-Fix the tests.
+## Rules
 
-Rules:
 {{ common_rules }}
 
-Java class:
-{{ java_code }}
+## Java class
 
-Broken tests:
+```java
+{{ java_code }}
+```
+
+## Broken tests
+
+```
 {{ tests }}
+```

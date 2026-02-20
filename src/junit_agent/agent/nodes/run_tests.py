@@ -15,12 +15,17 @@ def run(state: AgentState) -> AgentState:
 
     test_file.write_text(state["tests_code"], encoding="utf-8")
 
-    ok, output = run_gradle_tests(root_dir, SETTINGS["verbose"])
-    uncovered = extract_uncovered_methods(root_dir, state["class_name"]) if ok else []
+    gradle_result = run_gradle_tests(root_dir)
+
+    print("\n=== RUN TESTS OUTPUT ===")
+    print(gradle_result.full_output)
+
+    uncovered = extract_uncovered_methods(root_dir, state["class_name"]) if gradle_result.outcome == 0 else []
 
     return {
         **state,
-        "gradle_ok": ok,
-        "gradle_output": output,
+        "gradle_outcome": gradle_result.outcome,
+        "gradle_output": gradle_result.full_output,
+        "gradle_errors": gradle_result.what_went_wrong,
         "uncovered_methods": uncovered
     }

@@ -15,6 +15,8 @@ def render_prompt(name: str, **kwargs) -> str:
     for k, v in kwargs.items():
         template = template.replace(f"{{{{ {k} }}}}", v)
     
+    print("\n=== PROMT ===")
+    print(template)
     return template
 
 def apply_prerender_placeholders(template: str) -> str:

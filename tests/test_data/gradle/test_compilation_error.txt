@@ -1,0 +1,219 @@
+Reusing configuration cache.
+
+> Task :compileTestJava FAILED
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:8: error: cannot find symbol
+        MyService service = new MyService();
+        ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:8: error: cannot find symbol
+        MyService service = new MyService();
+                                ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:14: error: cannot find symbol
+        MyService service = new MyService();
+        ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:14: error: cannot find symbol
+        MyService service = new MyService();
+                                ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:20: error: cannot find symbol
+        MyService service = new MyService();
+        ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:20: error: cannot find symbol
+        MyService service = new MyService();
+                                ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:26: error: cannot find symbol
+        MyService service = new MyService();
+        ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:26: error: cannot find symbol
+        MyService service = new MyService();
+                                ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:32: error: cannot find symbol
+        MyService service = new MyService();
+        ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:32: error: cannot find symbol
+        MyService service = new MyService();
+                                ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:38: error: cannot find symbol
+        MyService service = new MyService();
+        ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:38: error: cannot find symbol
+        MyService service = new MyService();
+                                ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:44: error: cannot find symbol
+        MyService service = new MyService();
+        ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:44: error: cannot find symbol
+        MyService service = new MyService();
+                                ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:50: error: cannot find symbol
+        MyService service = new MyService();
+        ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:50: error: cannot find symbol
+        MyService service = new MyService();
+                                ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:56: error: cannot find symbol
+        MyService service = new MyService();
+        ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:56: error: cannot find symbol
+        MyService service = new MyService();
+                                ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:62: error: cannot find symbol
+        MyService service = new MyService();
+        ^
+  symbol:   class MyService
+  location: class MyServiceTest
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:62: error: cannot find symbol
+        MyService service = new MyService();
+                                ^
+  symbol:   class MyService
+  location: class MyServiceTest
+20 errors
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileTestJava'.
+> Compilation failed; see the compiler output below.
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:8: error: cannot find symbol
+          MyService service = new MyService();
+          ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:8: error: cannot find symbol
+          MyService service = new MyService();
+                                  ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:14: error: cannot find symbol
+          MyService service = new MyService();
+          ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:14: error: cannot find symbol
+          MyService service = new MyService();
+                                  ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:20: error: cannot find symbol
+          MyService service = new MyService();
+          ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:20: error: cannot find symbol
+          MyService service = new MyService();
+                                  ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:26: error: cannot find symbol
+          MyService service = new MyService();
+          ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:26: error: cannot find symbol
+          MyService service = new MyService();
+                                  ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:32: error: cannot find symbol
+          MyService service = new MyService();
+          ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:32: error: cannot find symbol
+          MyService service = new MyService();
+                                  ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:38: error: cannot find symbol
+          MyService service = new MyService();
+          ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:38: error: cannot find symbol
+          MyService service = new MyService();
+                                  ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:44: error: cannot find symbol
+          MyService service = new MyService();
+          ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:44: error: cannot find symbol
+          MyService service = new MyService();
+                                  ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:50: error: cannot find symbol
+          MyService service = new MyService();
+          ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:50: error: cannot find symbol
+          MyService service = new MyService();
+                                  ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:56: error: cannot find symbol
+          MyService service = new MyService();
+          ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:56: error: cannot find symbol
+          MyService service = new MyService();
+                                  ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:62: error: cannot find symbol
+          MyService service = new MyService();
+          ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\test\java\org\example\MyServiceTest.java:62: error: cannot find symbol
+          MyService service = new MyService();
+                                  ^
+    symbol:   class MyService
+    location: class MyServiceTest
+  20 errors
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to generate a Build Scan (powered by Develocity).
+
+BUILD FAILED in 684ms
+2 actionable tasks: 1 executed, 1 up-to-date
+Configuration cache entry reused.

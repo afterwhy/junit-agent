@@ -3,6 +3,9 @@ from prompts import render_prompt
 
 
 def run(state: AgentState) -> AgentState:
+    print("\n=== FIX COVERAGE NEW TESTS ===")
+    print(new_tests[:1000])
+
     return {
         **state,
         "prompt": render_prompt(

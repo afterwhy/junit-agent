@@ -1,0 +1,32 @@
+Reusing configuration cache.
+> Task :processTestResources NO-SOURCE
+> Task :processResources NO-SOURCE
+
+> Task :compileJava FAILED
+1 actionable task: 1 executed
+Configuration cache entry reused.
+
+D:\Programming\ai\agents\junit-agent\examples\java-app\src\main\java\org\example\MyService.java:5: error: cannot find symbol
+        if (c == 0) {
+            ^
+  symbol:   variable c
+  location: class MyService
+1 error
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':compileJava'.
+> Compilation failed; see the compiler output below.
+  D:\Programming\ai\agents\junit-agent\examples\java-app\src\main\java\org\example\MyService.java:5: error: cannot find symbol
+          if (c == 0) {
+              ^
+    symbol:   variable c
+    location: class MyService
+  1 error
+
+* Try:
+> Check your code and dependencies to fix the compilation error(s)
+> Run with --scan to generate a Build Scan (powered by Develocity).
+
+BUILD FAILED in 632ms
