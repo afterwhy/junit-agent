@@ -1,8 +1,8 @@
 from pathlib import Path
 from unittest import TestCase
 
-from src.junit_agent.infra.gradle import GradleBuildOutcome
-from src.junit_agent.infra.gradle import determine_gradle_build_outcome
+from infra.gradle import GradleBuildOutcome
+from infra.gradle import determine_gradle_build_outcome
 
 
 class Test(TestCase):

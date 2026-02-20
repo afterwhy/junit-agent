@@ -1,5 +1,4 @@
 from agent.state import AgentState
-from infra.gradle import extract_gradle_errors
 from prompts import render_prompt
 
 
