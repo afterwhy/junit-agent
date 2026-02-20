@@ -22,10 +22,10 @@ def build_agent():
     g.add_node("fix_quality", fix_quality.run)
 
     # success node (inline)
-    def success_node(state):
-        print("✅ Tests generated and passed quality gate")
-        print("\n=== FINAL STATE ===")
-        print(state)
+    def success_node(state: AgentState):
+        # print("✅ Tests generated and passed quality gate")
+        # print(f"```java\n{state['tests_code']}\n```")
+
         return state
 
     g.add_node("success", success_node)
@@ -58,6 +58,7 @@ def build_agent():
     )
 
     # --- loops back to generation ---
+    # todo: don't start over with generate node - we loose all the work
     g.add_edge("fix_gradle", "generate")
     g.add_edge("fix_coverage", "generate")
 

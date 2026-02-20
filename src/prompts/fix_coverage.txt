@@ -8,6 +8,8 @@ Extend tests to cover them.
 Rules:
 {{ common_rules }}
 - Do NOT remove existing tests
+- NEVER return the same code as input
+- ALWAYS modify problematic parts
 
 Java class:
 {{ java_code }}

@@ -3,7 +3,6 @@ from dataclasses import dataclass
 from enum import IntEnum
 from pathlib import Path
 
-# GradleBuildOutcome = Enum('GradleBuildOutcome', [('SUCCESS', 1), ('FAILURE_COMPILATION', 2), ('FAILURE_TEST_COMPILATION', 3), ('FAILURE_TESTS', 4),])
 
 class GradleBuildOutcome(IntEnum):
     SUCCESS = 0
@@ -11,6 +10,7 @@ class GradleBuildOutcome(IntEnum):
     FAILURE_COMPILATION = 2
     FAILURE_TEST_COMPILATION = 3
     FAILURE_TESTS = 4
+
 
 @dataclass
 class GradleBuildResult:
@@ -20,21 +20,21 @@ class GradleBuildResult:
     what_went_wrong: str
 
 
-
 def determine_gradle_build_outcome(output: str) -> GradleBuildOutcome:
-    if output.__contains__("BUILD SUCCESSFUL in"):
+    if output.find("BUILD SUCCESSFUL in") >= 0:
         return GradleBuildOutcome.SUCCESS
-    elif output.__contains__("BUILD FAILED in"):
-        if output.__contains__("Task :compileJava FAILED"):
+    elif output.find("BUILD FAILED in") >= 0:
+        if output.find("Task :compileJava FAILED") >= 0:
             return GradleBuildOutcome.FAILURE_COMPILATION
-        elif output.__contains__("Task :compileTestJava FAILED"):
+        elif output.find("Task :compileTestJava FAILED") >= 0:
             return GradleBuildOutcome.FAILURE_TEST_COMPILATION
-
-    # todo: FAILURE_TESTS
+        elif output.find("There were failing tests. See the report at:") >= 0:
+            return GradleBuildOutcome.FAILURE_TESTS
 
     return GradleBuildOutcome.FAILURE_UNKNOWN
 
-def run_gradle_tests(project_root: Path) -> GradleBuildResult:
+
+def run_gradle_tests(project_root: Path, package: str, classname: str, verbose: bool) -> GradleBuildResult:
     result = subprocess.run(
         [
             str(project_root / "gradlew.bat"),
@@ -48,24 +48,48 @@ def run_gradle_tests(project_root: Path) -> GradleBuildResult:
         text=True
     )
 
-    output: str  = result.stdout + "\n" + result.stderr
-
+    output: str = result.stdout + "\n" + result.stderr
     outcome = determine_gradle_build_outcome(output)
 
-    print("\n=== GRADLE OUTCOME ===")
-    print(outcome)
+    if verbose:
+        print("\n=== GRADLE OUTCOME ===")
+        print(outcome)
 
-    errors = extract_gradle_errors(output)
+    what_went_wrong = determine_what_went_wrong(project_root, package, classname, outcome, output)
+
+    # print(f"errors: {what_went_wrong}")
     return GradleBuildResult(
         return_code=result.returncode,
         outcome=outcome,
         full_output=output,
-        what_went_wrong=errors,
+        what_went_wrong=what_went_wrong,
     )
 
 
+def determine_what_went_wrong(project_root: Path, package: str, classname: str, outcome: GradleBuildOutcome,
+                              output: str) -> str:
+    if outcome in (GradleBuildOutcome.SUCCESS, GradleBuildOutcome.FAILURE_UNKNOWN):
+        # print("== NO ISSUES ==")
+        return ""
+    elif outcome in (GradleBuildOutcome.FAILURE_COMPILATION, GradleBuildOutcome.FAILURE_TEST_COMPILATION):
+        # print("== COMPILATION ERRORS ==")
+        return extract_gradle_errors(output)
+    elif outcome == GradleBuildOutcome.FAILURE_TESTS:
+        # print("== FAILED TESTS ==")
+        return extract_test_problems(project_root, package, classname)
+    raise ValueError(f"Unknown outcome: {outcome}")
+
+
+def extract_test_problems(project_root: Path, package: str, classname: str):
+    # report = project_root / "build/reports/tests/test/index.html"
+    report = project_root / f"build/reports/tests/test/classes/{package}.{classname}Test.html"
+    if not report.exists():
+        raise FileNotFoundError(f"Test report not found: {report}")
+    return report.read_text()
+
+
 def extract_gradle_errors(output: str) -> str:
-    start_marker = "* What went wrong: "
+    start_marker = "* What went wrong:"
     end_marker = "* Try:"
 
     start_pos = output.find(start_marker)
@@ -78,4 +102,4 @@ def extract_gradle_errors(output: str) -> str:
     if end_pos == -1:
         return output[:start_pos]
 
-    return output[start_pos:end_pos].rstrip()
+    return output[start_pos + 1:end_pos].rstrip()

@@ -4,16 +4,21 @@ from agent.state import AgentState
 
 
 def run(state: AgentState) -> AgentState:
+    print("⚒️ Generating tests")
+
     raw = call_llm(state["prompt"])
-    print("\n=== RAW LLM RESPONSE  ===")
-    print(raw)
+
+    if state["verbose"]:
+        print("\n=== RAW LLM RESPONSE  ===")
+        print(raw)
 
     tests_code = strip_markdown(raw)
 
-    print("\n=== INITIAL GENERATED TESTS ===")
-    print(tests_code[:1000])
+    if state["verbose"]:
+        print("\n=== INITIAL GENERATED TESTS ===")
+        print(tests_code)
 
     return {
         **state,
-        "tests_code": tests_code 
+        "tests_code": tests_code
     }

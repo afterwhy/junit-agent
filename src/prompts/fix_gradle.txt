@@ -9,6 +9,8 @@ The tests failed to compile or run. Fix the tests.
 ## Rules
 
 {{ common_rules }}
+- NEVER return the same code as input
+- ALWAYS modify failing parts
 
 ## Java class
 

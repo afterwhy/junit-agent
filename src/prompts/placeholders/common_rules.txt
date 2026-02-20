@@ -4,4 +4,8 @@
 - Valid Java only
 - NO markdown
 - NO explanations
+- Use var
+- Use // given, //when, // then comments inside test methods
+- Don't use any comments except // given, //when, // then
+- Use @DisplayName annotation with following template name: Positive/Negative test on/if/checking/etc...
 - Full file with java code only

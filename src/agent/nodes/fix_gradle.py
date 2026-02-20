@@ -3,8 +3,11 @@ from prompts import render_prompt
 
 
 def run(state: AgentState) -> AgentState:
-    print("\n=== FIX GRADLE OUTPUT ===")
-    print(state["gradle_output"])
+    print("🩼 Fixing gradle build")
+
+    if state["verbose"]:
+        print("\n=== FIX GRADLE OUTPUT ===")
+        print(state["gradle_output"])
 
     return {
         **state,
@@ -12,6 +15,6 @@ def run(state: AgentState) -> AgentState:
             "fix_gradle.txt",
             java_code=state["java_code"],
             tests=state["tests_code"],
-            errors=state["gradle_errors"]
+            errors=state["what_went_wrong"]
         )
     }
