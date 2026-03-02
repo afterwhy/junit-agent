@@ -5,9 +5,6 @@ from prompts import render_prompt
 def run(state: AgentState) -> AgentState:
     print("❗ Fixing Coverage")
 
-    if state["verbose"]:
-        print("\n=== FIX COVERAGE NEW TESTS ===")
-
     return {
         **state,
         "prompt": render_prompt(

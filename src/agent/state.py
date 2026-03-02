@@ -20,5 +20,6 @@ class AgentState(TypedDict):
     uncovered_methods: List[str]
 
     quality_ok: bool
+    quality_report: str
 
     verbose: bool

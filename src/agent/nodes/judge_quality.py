@@ -47,14 +47,8 @@ def run(state: AgentState) -> AgentState:
     )
 
     raw = call_llm(prompt)
-    if state["verbose"]:
-        print("\n=== QUALITY RAW RESPONSE ===")
-        print(raw)
 
     parsed = parse_quality_response(raw)
-    if state["verbose"]:
-        print("\n=== QUALITY PARSED ===")
-        print(parsed)
 
     return {
         **state,

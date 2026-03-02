@@ -8,6 +8,7 @@ from agent.nodes import (
     fix_coverage,
     judge_quality,
     fix_quality,
+    reason_compilation_errors,
 )
 from infra.gradle import GradleBuildOutcome
 
@@ -20,6 +21,7 @@ def build_agent():
     # --- nodes ---
     g.add_node("generate", generate.run)
     g.add_node("run", run_tests.run)
+    g.add_node("reason_compilation_errors", reason_compilation_errors.run)
     g.add_node("fix_compilation", fix_compilation.run)
     g.add_node("fix_failed_tests", fix_failed_tests.run)
     g.add_node("fix_coverage", fix_coverage.run)
@@ -28,12 +30,20 @@ def build_agent():
 
     # success node (inline)
     def success_node(state: AgentState):
-        # print("✅ Tests generated and passed quality gate")
+        print("✅ Tests generated and passed quality gate")
         # print(f"```java\n{state['tests_code']}\n```")
 
         return state
 
+    # failure node (inline)
+    def failure_node(state: AgentState):
+        print("❌ Compilation or other unexpected failure")
+        print(state["gradle_output"])
+
+        return state
+
     g.add_node("success", success_node)
+    g.add_node("failure", failure_node)
 
     # --- entry ---
     g.set_entry_point("generate")
@@ -44,9 +54,9 @@ def build_agent():
     # --- router after run_tests ---
     def run_router(state: AgentState):
         if state["gradle_outcome"] in (GradleBuildOutcome.FAILURE_UNKNOWN, GradleBuildOutcome.FAILURE_COMPILATION):
-            return END
-        elif state["gradle_outcome"]  == GradleBuildOutcome.FAILURE_TEST_COMPILATION:
-            return "fix_compilation"
+            return "failure"
+        elif state["gradle_outcome"] == GradleBuildOutcome.FAILURE_TEST_COMPILATION:
+            return "reason_compilation_errors"
         elif state["gradle_outcome"] == GradleBuildOutcome.FAILURE_TESTS:
             return "fix_failed_tests"
 
@@ -63,12 +73,13 @@ def build_agent():
             "fix_failed_tests": "fix_failed_tests",
             "fix_coverage": "fix_coverage",
             "judge_quality": "judge_quality",
+            "reason_compilation_errors": "reason_compilation_errors",
+            "failure": "failure",
         },
     )
 
     # --- loops back to generation ---
     # todo: don't start over with generate node - we loose all the work
-    g.add_edge("fix_compilation", "generate")
     g.add_edge("fix_failed_tests", "generate")
     g.add_edge("fix_coverage", "generate")
 
@@ -76,6 +87,7 @@ def build_agent():
     def quality_router(state: AgentState):
         return "ok" if state.get("quality_ok") else "bad"
 
+    g.add_edge("reason_compilation_errors", "fix_compilation")
     g.add_conditional_edges(
         "judge_quality",
         quality_router,
@@ -86,10 +98,13 @@ def build_agent():
         },
     )
 
-    # после fix_quality пробуем снова прогнать тесты
+    # после fix_quality/fix_compilation пробуем снова прогнать тесты
     g.add_edge("fix_quality", "run")
+    g.add_edge("fix_compilation", "run")
 
     # success → END
     g.add_edge("success", END)
+    # failure → END
+    g.add_edge("failure", END)
 
     return g.compile()

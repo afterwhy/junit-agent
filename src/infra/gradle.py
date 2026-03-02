@@ -51,10 +51,6 @@ def run_gradle_tests(project_root: Path, package: str, classname: str, verbose: 
     output: str = result.stdout + "\n" + result.stderr
     outcome = determine_gradle_build_outcome(output)
 
-    if verbose:
-        print("\n=== GRADLE OUTCOME ===")
-        print(outcome)
-
     what_went_wrong = determine_what_went_wrong(project_root, package, classname, outcome, output)
 
     # print(f"errors: {what_went_wrong}")

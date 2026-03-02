@@ -8,15 +8,7 @@ def run(state: AgentState) -> AgentState:
 
     raw = call_llm(state["prompt"])
 
-    if state["verbose"]:
-        print("\n=== RAW LLM RESPONSE  ===")
-        print(raw)
-
     tests_code = strip_markdown(raw)
-
-    if state["verbose"]:
-        print("\n=== INITIAL GENERATED TESTS ===")
-        print(tests_code)
 
     return {
         **state,

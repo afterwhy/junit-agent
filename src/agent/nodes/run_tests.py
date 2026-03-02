@@ -19,10 +19,6 @@ def run(state: AgentState) -> AgentState:
 
     gradle_result = run_gradle_tests(root_dir, state["package"], state["class_name"], state["verbose"])
 
-    if state["verbose"]:
-        print("\n=== RUN TESTS OUTPUT ===")
-        print(gradle_result.full_output)
-
     uncovered = extract_uncovered_methods(root_dir, state["class_name"]) if gradle_result.outcome == 0 else []
 
     return {
