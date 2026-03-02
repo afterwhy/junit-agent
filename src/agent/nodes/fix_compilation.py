@@ -3,7 +3,7 @@ from prompts import render_prompt
 
 
 def run(state: AgentState) -> AgentState:
-    print("🩼 Fixing gradle build")
+    print("🩼 Fixing gradle compilation")
 
     if state["verbose"]:
         print("\n=== FIX GRADLE OUTPUT ===")
@@ -12,7 +12,7 @@ def run(state: AgentState) -> AgentState:
     return {
         **state,
         "prompt": render_prompt(
-            "fix_gradle.txt",
+            "fix_compilation.txt",
             java_code=state["java_code"],
             tests=state["tests_code"],
             errors=state["what_went_wrong"]

@@ -14,9 +14,6 @@ def render_prompt(name: str, **kwargs) -> str:
     for k, v in kwargs.items():
         template = template.replace(f"{{{{ {k} }}}}", v)
 
-    # print("\n=== PROMPT ===")
-    # print(template)
-
     # todo log prompt
     return template
 

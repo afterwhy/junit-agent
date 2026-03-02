@@ -1,6 +1,6 @@
-The tests failed to compile or run. Fix the tests.
+The tests failed. Fix the tests based on the html report output.
 
-## Gradle errors:
+## Html report
 
 ```
 {{ errors }}

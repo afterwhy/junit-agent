@@ -1,0 +1,29 @@
+The test class below is failing to compile. Find the reason, if symbol cannot be found - make sure it really exists and you imported it.
+
+Your previous fix did NOT solve the problem.
+
+## Compilation errors:
+
+```
+{{ errors }}
+```
+
+## Rules
+
+- Remember that provided test-class is LLM-generated and can contain hallucinations - you can trust only code from section "Java class that is being tested"
+{{ common_rules }}
+- NEVER return the same code as input
+- ALWAYS modify failing parts
+- Answer should contain fixed test class that doesn't have problems listed above and will compile
+
+## Non-compiling test class
+
+```
+{{ tests }}
+```
+
+## Java class that is being tested
+
+```java
+{{ java_code }}
+```
