@@ -3,7 +3,7 @@ The test class below is failing to compile.
 ## Compilation errors:
 
 ```
-{{ errors }}
+{{ what_went_wrong }}
 ```
 
 ## Rules
@@ -17,7 +17,7 @@ The test class below is failing to compile.
 ## Test class
 
 ```
-{{ tests }}
+{{ tests_code }}
 ```
 
 ## Java class that is being tested
@@ -28,4 +28,4 @@ The test class below is failing to compile.
 
 ## Suggestions
 
-{{ report }}
+{{ quality_report }}

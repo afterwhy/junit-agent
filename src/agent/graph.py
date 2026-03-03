@@ -1,4 +1,6 @@
 from langgraph.graph import StateGraph, END
+
+from agent.nodes.fix_compilation import FixCompilationNode
 from agent.state import AgentState
 from agent.nodes import (
     generate,
@@ -22,7 +24,7 @@ def build_agent():
     g.add_node("generate", generate.run)
     g.add_node("run", run_tests.run)
     g.add_node("reason_compilation_errors", reason_compilation_errors.run)
-    g.add_node("fix_compilation", fix_compilation.run)
+    g.add_node("fix_compilation", FixCompilationNode().run)
     g.add_node("fix_failed_tests", fix_failed_tests.run)
     g.add_node("fix_coverage", fix_coverage.run)
     g.add_node("judge_quality", judge_quality.run)

@@ -12,17 +12,15 @@ def render_prompt(name: str, **kwargs) -> str:
     template = apply_prerender_placeholders(template)
 
     for k, v in kwargs.items():
-        template = template.replace(f"{{{{ {k} }}}}", v)
+        template = template.replace(f"{{{{ {k} }}}}", str(v))
 
-    # todo log prompt
     return template
 
 
 def apply_prerender_placeholders(template: str) -> str:
-    common_templates: dict[str, str] = {k: read_template_file("placeholders/" + k + ".txt") for k in
-                                        PRERENDER_PLACEHOLDES}
+    common_templates: dict[str, str] = {k: read_template_file(f"placeholders/{k}.txt") for k in PRERENDER_PLACEHOLDES}
     for k, v in common_templates.items():
-        template = template.replace(f"{{{{ {k} }}}}", v)
+        template = template.replace(f"{{{{ {k} }}}}", str(v))
     return template
 
 
