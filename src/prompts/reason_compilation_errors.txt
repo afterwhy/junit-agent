@@ -1,5 +1,5 @@
 You are an experienced senior Java developer.
-Your less experienced college came to you with question why their test code does not compile.
+Your less experienced colleague came to you with question why their test code does not compile.
 Explain reasons to him.
 
 ## Context

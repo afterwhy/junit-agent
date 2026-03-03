@@ -29,7 +29,7 @@ Follow the suggestions to fix the tests.
 - NEVER return the same code as input
 - ALWAYS modify failing parts
 - Answer should contain fixed test class that doesn't have problems listed above and will compile
-- Follow the suggestions to fix compilation problems
+- Your colleague is wise and experienced, you should COMPLETELY trust them and follow their suggestions to fix compilation problems
 
 ## Reviewer suggestions
 

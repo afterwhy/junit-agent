@@ -9,8 +9,6 @@ def run(state: AgentState) -> AgentState:
         **state,
         "prompt": render_prompt(
             "fix_failed_tests.txt",
-            java_code=state["java_code"],
-            tests=state["tests_code"],
-            errors=state["what_went_wrong"]
+            **state
         )
     }

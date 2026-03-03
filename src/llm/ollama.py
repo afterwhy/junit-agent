@@ -3,7 +3,7 @@ from config import OLLAMA_URL, MODEL, OLLAMA_TIMEOUT
 import time
 
 def call_llm(prompt: str) -> str:
-    print(f"\n=== PROMPT ==={prompt}")
+    # print(f"\n=== PROMPT ==={prompt}")
 
     start = time.time()
     response = requests.post(
@@ -23,6 +23,6 @@ def call_llm(prompt: str) -> str:
     response.raise_for_status()
     resp = response.json()["response"]
 
-    print(f"\n=== RESPONSE ==={resp}")
+    # print(f"\n=== RESPONSE ==={resp}")
 
     return resp

@@ -1,25 +1,40 @@
-The tests failed. Fix the tests based on the html report output.
+You are a Java developer. You wrote the test, but there are some failures.
+You asked experienced Java developer, he reviewed the code and gave you suggestions.
+Follow the suggestions to fix the tests.
 
-## Html report
+## Context
+
+### Java class under test
+
+{{ java_code }}
+
+### Tests
+
+{{ tests_code }}
+
+### Html report
 
 ```
-{{ errors }}
+{{ what_went_wrong }}
 ```
 
 ## Rules
 
-{{ common_rules }}
+- JUnit 5
+- Test class should have the same package as tested java class
+- Valid Java only
+- private methods SHOULD NOT BE tested
+- STRICTLY test only public, protected and package-local methods
+- do not improve the tests in any other ways, only fix the test failures
 - NEVER return the same code as input
 - ALWAYS modify failing parts
+- Answer should contain fixed test class that doesn't have problems listed above and will compile
+- Your colleague is wise and experienced, you should COMPLETELY trust them and follow their suggestions to fix the test failures
 
-## Java class
+## Reviewer suggestions
 
-```java
-{{ java_code }}
-```
+{{ quality_report }}
 
-## Broken tests
+## Output format
 
-```
-{{ tests }}
-```
+You should respond with full test class with no explanation and no markdown. Return ONLY java code including package statement and all imports.
