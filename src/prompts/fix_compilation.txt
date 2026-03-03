@@ -1,6 +1,18 @@
-The test class below is failing to compile.
+You are a Java developer. You wrote the test, but it failed to compile.
+You asked experienced Java developer, he reviewed the code and gave you suggestions.
+Follow the suggestions to fix the tests.
 
-## Compilation errors:
+## Context
+
+### Java class under test
+
+{{ java_code }}
+
+### Tests
+
+{{ tests_code }}
+
+### Gradle compilation errors:
 
 ```
 {{ what_went_wrong }}
@@ -8,24 +20,21 @@ The test class below is failing to compile.
 
 ## Rules
 
+- JUnit 5
+- Test class should have the same package as tested java class
+- Valid Java only
+- private methods SHOULD NOT BE tested
+- STRICTLY test only public, protected and package-local methods
+- do not improve the tests in any other ways, only fix the compilation problems
 - NEVER return the same code as input
 - ALWAYS modify failing parts
 - Answer should contain fixed test class that doesn't have problems listed above and will compile
 - Follow the suggestions to fix compilation problems
-{{ common_rules }}
 
-## Test class
-
-```
-{{ tests_code }}
-```
-
-## Java class that is being tested
-
-```java
-{{ java_code }}
-```
-
-## Suggestions
+## Reviewer suggestions
 
 {{ quality_report }}
+
+## Output format
+
+You should respond with full test class with no explanation and no markdown. Return ONLY java code including package statement and all imports.

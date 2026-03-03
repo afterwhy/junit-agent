@@ -4,6 +4,16 @@ Your task is to evaluate the quality of JUnit 5 tests.
 
 Return STRICT JSON.
 
+## Context
+
+### Java class under test
+
+{{ java_code }}
+
+### Tests
+
+{{ tests_code }}
+
 ## Criteria
 
 A good test suite MUST:
@@ -24,11 +34,3 @@ A good test suite MUST:
   "issues": ["..."],
   "suggestions": ["..."]
 }
-
-## Java class under test
-
-{{ java_code }}
-
-## Generated tests
-
-{{ tests_code }}

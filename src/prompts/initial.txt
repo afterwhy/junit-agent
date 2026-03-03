@@ -2,12 +2,23 @@ You are a senior Java developer.
 
 Write high-quality JUnit 5 tests.
 
-## Rules:
+## Context
 
-{{ common_rules }}
-
-## Java class:
+### Java class
 
 ```java
 {{ java_code }}
 ```
+
+## Rules:
+
+- JUnit 5
+- Test class should have the same package as tested java class
+- Mockito only if needed
+- Cover edge cases
+- Valid Java only
+- private methods SHOULD NOT BE tested
+
+## Output format
+
+You should respond with full test class with no explanation and no markdown. Return ONLY java code including package statement and all imports.
