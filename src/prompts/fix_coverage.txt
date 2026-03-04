@@ -1,7 +1,7 @@
 Tests pass but coverage is insufficient.
 
 Uncovered methods:
-{{ methods }}
+{{ uncovered_methods }}
 
 Extend tests to cover them.
 
@@ -15,4 +15,4 @@ Java class:
 {{ java_code }}
 
 Existing tests:
-{{ tests }}
+{{ tests_code }}

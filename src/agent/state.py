@@ -22,4 +22,6 @@ class AgentState(TypedDict):
     quality_ok: bool
     quality_report: str
 
+    suggestions: str
+
     verbose: bool
