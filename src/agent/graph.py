@@ -1,21 +1,23 @@
 from langgraph.graph import StateGraph, END
 
-from agent.nodes.node import PromptBuilderNode, GenerateTestNode
-from agent.state import AgentState
 from agent.nodes import (
     run_tests,
-    reason_test_failures,
-    judge_quality,
-    reason_compilation_errors,
 )
+from agent.nodes.judge_quality import JudgeQualityNode
+from agent.nodes.node import PromptBuilderNode, GenerateTestNode, ReasoningNode
+from agent.state import AgentState
 from infra.gradle import GradleBuildOutcome
 
-def fix_compilation_node(state: AgentState) -> AgentState: return PromptBuilderNode("fix_compilation", "🚧 Fixing gradle compilation").run(state)
-def fix_quality_node(state: AgentState) -> AgentState: return PromptBuilderNode("fix_quality", "🚧 Fixing tests quality").run(state)
-def fix_failed_tests_node(state: AgentState) -> AgentState: return PromptBuilderNode("fix_failed_tests", "🚧 Fixing failing tests").run(state)
-def fix_coverage_node(state: AgentState) -> AgentState: return PromptBuilderNode("fix_coverage", "🚧 Fixing coverage").run(state)
+judge_quality_node = JudgeQualityNode("judge_quality", "🧠 Judging tests quality")
+reason_test_failures_node = ReasoningNode("reason_test_failures", "🧠 Figuring out test failures")
+reason_compilation_errors_node = ReasoningNode("reason_compilation_errors", "🧠 Figuring out compilation errors")
 
-def generate_tests_node(state: AgentState) -> AgentState: return GenerateTestNode("generating_tests", "⚒️ Generating tests").run(state)
+fix_compilation_node = PromptBuilderNode("fix_compilation", "🚧 Fixing gradle compilation")
+fix_quality_node = PromptBuilderNode("fix_quality", "🚧 Fixing tests quality")
+fix_failed_tests_node = PromptBuilderNode("fix_failed_tests", "🚧 Fixing failing tests")
+fix_coverage_node = PromptBuilderNode("fix_coverage", "🚧 Fixing coverage")
+
+generate_tests_node = GenerateTestNode("generating_tests", "⚒️ Generating tests")
 
 def success_node(state: AgentState):
     print("✅ Tests generated and passed quality gate")
@@ -36,15 +38,18 @@ def build_agent():
     # todo: add attempts threshold
 
     # --- nodes ---
-    g.add_node("generate", generate_tests_node)
+    g.add_node("generate", generate_tests_node.run)
     g.add_node("run", run_tests.run)
-    g.add_node("reason_compilation_errors", reason_compilation_errors.run)
-    g.add_node("fix_compilation", fix_compilation_node)
-    g.add_node("reason_test_failures", reason_test_failures.run)
-    g.add_node("fix_failed_tests", fix_failed_tests_node)
-    g.add_node("fix_coverage", fix_coverage_node)
-    g.add_node("judge_quality", judge_quality.run)
-    g.add_node("fix_quality", fix_quality_node)
+
+    g.add_node("reason_compilation_errors", reason_compilation_errors_node.run)
+    g.add_node("reason_test_failures", reason_test_failures_node.run)
+    g.add_node("judge_quality", judge_quality_node.run)
+
+    g.add_node("fix_compilation", fix_compilation_node.run)
+    g.add_node("fix_failed_tests", fix_failed_tests_node.run)
+    g.add_node("fix_coverage", fix_coverage_node.run)
+    g.add_node("fix_quality", fix_quality_node.run)
+
     g.add_node("success", success_node)
     g.add_node("failure", failure_node)
 

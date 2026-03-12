@@ -14,7 +14,7 @@ Explain reasons to him.
 
 ### Gradle errors
 
-{{ errors }}
+{{ what_went_wrong }}
 
 ## Rules
 

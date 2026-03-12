@@ -1,8 +1,7 @@
-from agent.state import AgentState
 import json
 
-from llm.ollama import call_llm
-from prompts import render_prompt
+from agent.nodes.node import ReasoningNode
+from agent.state import AgentState
 
 
 def parse_quality_response(text: str) -> dict:
@@ -29,29 +28,25 @@ def parse_quality_response(text: str) -> dict:
         "suggestions": []
     }
 
+def enrich_state(raw_report: str, state: AgentState) -> AgentState:
+    parsed = parse_quality_response(raw_report)
 
-def run(state: AgentState) -> AgentState:
-    print("🧠 Judging tests quality")
-
-    if not state.get("tests_code"):
-        return {
-            **state,
-            "quality_ok": False,
-            "quality_report": "No tests generated"
-        }
-
-    prompt = render_prompt(
-        "judge_quality.txt",
-        java_code=state["java_code"],
-        tests_code=state["tests_code"]
-    )
-
-    raw = call_llm(prompt)
-
-    parsed = parse_quality_response(raw)
-
+    # noinspection PyTypeChecker
     return {
         **state,
         "quality_ok": parsed["quality_ok"],
-        "quality_report": raw
+        "quality_report": raw_report
     }
+
+class JudgeQualityNode(ReasoningNode):
+
+    # todo: add initial state check here and everywhere
+    # if not state.get("tests_code"):
+    #     return {
+    #         **state,
+    #         "quality_ok": False,
+    #         "quality_report": "No tests generated"
+    #     }
+
+    def __init__(self, name: str, log_entry: str) -> None:
+        super().__init__(name, log_entry, enrich = enrich_state)
