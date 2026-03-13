@@ -23,6 +23,8 @@ Follow the suggestions to fix the tests.
 - Answer should contain fixed test class that doesn't have problems listed above and will compile
 - Your colleague is wise and experienced, you should COMPLETELY trust them and follow their suggestions to fix the test failures
 
+{{ code_style }}
+
 ## Reviewer suggestions
 
 {{ quality_report }}

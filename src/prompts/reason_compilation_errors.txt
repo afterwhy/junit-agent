@@ -20,6 +20,8 @@ Explain reasons to him.
 - Don't suggest fixes non-related to compilation
 - If compilation error is caused by private method call of class under test, suggest removing this test - we should test only non-private methods
 
+{{ code_style }}
+
 ## Output format
 
 Respond with bullet list, each bullet point should explain how to fix each compilation error.

@@ -55,9 +55,7 @@ class LlmCallNode(Node):
 
     def execute(self, state: AgentState) -> AgentState:
         prompt = self.supply_prompt(state)
-        # print(f"\n============ LLM PROMPT ==============\n{prompt}")
-        response = call_llm(prompt)
-        # print(f"\n============ LLM RESPONSE ==============\n{response}")
+        response = call_llm(prompt, state.verbose)
         normalized_response = self.cleanup(response)
         enriched_state = self.enrich(normalized_response, state)
 

@@ -1,0 +1,10 @@
+## Code style
+
+- JUnit 5
+- unit test, STRICTLY NOT integrtaion/Spring Boot test
+- star-imports are FORBIDDEN, each class/method should be imported individually
+- Test class should have the same package as tested java class
+- Mockito only if needed
+- Use // given, //when, // then comments inside test methods
+- Don't use any comments except // given, //when, // then
+- Use @DisplayName annotation with following template name: Positive/Negative test on/if/checking/etc...

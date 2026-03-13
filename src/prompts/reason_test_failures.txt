@@ -18,6 +18,8 @@ Explain reasons to them.
 - Be terse, but precise
 - Don't suggest fixes non-related to test failures
 
+{{ code_style }}
+
 ## Output format
 
 Respond with bullet list, each bullet point should explain how to fix each test failure.

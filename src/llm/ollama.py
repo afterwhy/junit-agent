@@ -2,8 +2,9 @@ import requests
 from config import OLLAMA_URL, MODEL, OLLAMA_TIMEOUT
 import time
 
-def call_llm(prompt: str) -> str:
-    # print(f"\n=== PROMPT ===\n{prompt}")
+def call_llm(prompt: str, verbose: bool) -> str:
+    if verbose:
+        print(f"\n=== PROMPT ===\n{prompt}")
 
     start = time.time()
     response = requests.post(
@@ -23,6 +24,7 @@ def call_llm(prompt: str) -> str:
     response.raise_for_status()
     resp = response.json()["response"]
 
-    # print(f"\n=== RESPONSE ===\n{resp}")
+    if verbose:
+        print(f"\n=== RESPONSE ===\n{resp}")
 
     return resp

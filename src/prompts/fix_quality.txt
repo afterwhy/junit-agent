@@ -4,9 +4,16 @@ Improve the following JUnit 5 tests based on review feedback.
 
 ## Rules:
 
-{{ common_rules }}
+- Cover edge cases
+- Valid Java only
+- NO markdown
+- NO explanations
+- private method SHOULD NOT BE tested
+- Full file with java code only
 - NEVER return the same code as input
 - ALWAYS modify problematic parts
+
+{{ code_style }}
 
 ## Quality report
 

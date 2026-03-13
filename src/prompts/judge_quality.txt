@@ -6,6 +6,8 @@ Return STRICT JSON.
 
 {{ context }}
 
+{{ code_style }}
+
 ## Criteria
 
 A good test suite MUST:

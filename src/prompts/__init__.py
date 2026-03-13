@@ -7,7 +7,7 @@ from agent.state import AgentState
 PROMPTS_DIR = Path(__file__).parent
 
 PRERENDER_PLACEHOLDERS = [
-    "common_rules",
+    "code_style",
     "context",
 ]
 

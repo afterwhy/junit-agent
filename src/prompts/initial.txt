@@ -25,6 +25,8 @@ Write high-quality JUnit 5 tests.
 - Valid Java only
 - private methods SHOULD NOT BE tested
 
+{{ code_style }}
+
 ## Output format
 
 You should respond with full test class with no explanation and no markdown. Return ONLY java code including package statement and all imports.

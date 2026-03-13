@@ -1,15 +1,22 @@
 You are a Java developer. You wrote tests, the tests pass but coverage is insufficient.
 Extend tests to cover them.
 
-## Rules
-
-{{ common_rules }}
-- Do NOT remove existing tests
-- NEVER return the same code as input
-- ALWAYS modify problematic parts
-
 {{ context }}
 
 ### Uncovered methods
 
 {{ uncovered_methods }}
+
+## Rules
+
+- Cover edge cases
+- Valid Java only
+- NO markdown
+- NO explanations
+- private method SHOULD NOT BE tested
+- Full file with java code only
+- Do NOT remove existing tests
+- NEVER return the same code as input
+- ALWAYS modify problematic parts
+
+{{ code_style }}
