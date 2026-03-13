@@ -3,6 +3,8 @@ import json
 from agent.nodes.node import ReasoningNode
 from agent.state import AgentState
 
+from dataclasses import dataclass, replace
+
 
 def parse_quality_response(text: str) -> dict:
     try:
@@ -28,20 +30,21 @@ def parse_quality_response(text: str) -> dict:
         "suggestions": []
     }
 
+
 def enrich_state(raw_report: str, state: AgentState) -> AgentState:
     parsed = parse_quality_response(raw_report)
 
-    # noinspection PyTypeChecker
-    return {
-        **state,
-        "quality_ok": parsed["quality_ok"],
-        "quality_report": raw_report
-    }
+    return replace(
+        state,
+        quality_ok=parsed["quality_ok"],
+        quality_report=raw_report
+    )
+
 
 class JudgeQualityNode(ReasoningNode):
 
     # todo: add initial state check here and everywhere
-    # if not state.get("tests_code"):
+    # if not state.tests_code:
     #     return {
     #         **state,
     #         "quality_ok": False,
@@ -49,4 +52,4 @@ class JudgeQualityNode(ReasoningNode):
     #     }
 
     def __init__(self, name: str, log_entry: str) -> None:
-        super().__init__(name, log_entry, enrich = enrich_state)
+        super().__init__(name, log_entry, enrich=enrich_state)

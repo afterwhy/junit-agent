@@ -21,13 +21,13 @@ generate_tests_node = GenerateTestNode("generating_tests", "⚒️ Generating te
 
 def success_node(state: AgentState):
     print("✅ Tests generated and passed quality gate")
-    # print(f"```java\n{state['tests_code']}\n```")
+    # print(f"```java\n{state.tests_code}\n```")
 
     return state
 
 def failure_node(state: AgentState):
     print("❌ Compilation or other unexpected failure")
-    print(state["gradle_output"])
+    print(state.gradle_output)
 
     return state
 
@@ -61,14 +61,14 @@ def build_agent():
 
     # --- router after run_tests ---
     def run_router(state: AgentState):
-        if state["gradle_outcome"] in (GradleBuildOutcome.FAILURE_UNKNOWN, GradleBuildOutcome.FAILURE_COMPILATION):
+        if state.gradle_outcome in (GradleBuildOutcome.FAILURE_UNKNOWN, GradleBuildOutcome.FAILURE_COMPILATION):
             return "failure"
-        elif state["gradle_outcome"] == GradleBuildOutcome.FAILURE_TEST_COMPILATION:
+        elif state.gradle_outcome == GradleBuildOutcome.FAILURE_TEST_COMPILATION:
             return "reason_compilation_errors"
-        elif state["gradle_outcome"] == GradleBuildOutcome.FAILURE_TESTS:
+        elif state.gradle_outcome == GradleBuildOutcome.FAILURE_TESTS:
             return "reason_test_failures"
 
-        if state["uncovered_methods"]:
+        if state.uncovered_methods:
             return "fix_coverage"
 
         return "judge_quality"
@@ -95,7 +95,7 @@ def build_agent():
 
     # --- quality router ---
     def quality_router(state: AgentState):
-        return "ok" if state.get("quality_ok") else "bad"
+        return "ok" if state.quality_ok else "bad"
 
     g.add_edge("reason_compilation_errors", "fix_compilation")
     g.add_edge("reason_test_failures", "fix_failed_tests")

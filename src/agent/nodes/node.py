@@ -1,5 +1,6 @@
 import time
 from collections.abc import Callable
+from dataclasses import replace, asdict
 
 from agent.state import AgentState
 from infra.fs import strip_markdown
@@ -8,23 +9,21 @@ from prompts import render_prompt
 
 
 def get_prompt_from_state(state: AgentState) -> str:
-    return state["prompt"]
+    return state.prompt
 
 
-def add_report_to_state(raw_report: str, state: AgentState) -> str:
-    # noinspection PyTypeChecker
-    return {
-        **state,
-        "quality_report": raw_report
-    }
+def add_report_to_state(raw_report: str, state: AgentState) -> AgentState:
+    return replace(
+        state,
+        quality_report=raw_report
+    )
 
 
 def render_prompt_to_state(node_name: str, state: AgentState) -> AgentState:
-    # noinspection PyTypeChecker
-    return {
-        **state,
-        "prompt": render_prompt(f"{node_name}.txt", **state),
-    }
+    return replace(
+        state,
+        prompt=render_prompt(f"{node_name}.txt", state)
+    )
 
 
 class Node:
@@ -62,11 +61,10 @@ class LlmCallNode(Node):
         normalized_response = self.cleanup(response)
         enriched_state = self.enrich(normalized_response, state)
 
-        # noinspection PyTypeChecker
-        return {
-            **enriched_state,
-            "llm_raw_response": response,
-        }
+        return replace(
+            enriched_state,
+            llm_raw_response=response
+        )
 
 
 class PromptBuilderNode(Node):
@@ -74,14 +72,12 @@ class PromptBuilderNode(Node):
         super().__init__(name, log_entry)
 
     def execute(self, state: AgentState) -> AgentState:
-        # noinspection PyTypeChecker
         return render_prompt_to_state(self.name, state)
 
 
 class GenerateTestNode(LlmCallNode):
     def __init__(self, name: str, log_entry: str) -> None:
-        # noinspection PyTypeChecker
-        super().__init__(name, log_entry, enrich=lambda r, s: {**s, "tests_code": r})
+        super().__init__(name, log_entry, enrich=lambda r, s: replace(s, tests_code=r))
 
 
 class ReasoningNode(LlmCallNode):

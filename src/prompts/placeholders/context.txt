@@ -1,0 +1,19 @@
+## Context
+
+### Java class under test
+
+```java
+{{ java_code }}
+```
+
+### Related classes
+
+```java
+{{ related_classes }}
+```
+
+### Tests
+
+```java
+{{ tests_code }}
+```

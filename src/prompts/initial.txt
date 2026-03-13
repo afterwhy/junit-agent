@@ -4,10 +4,16 @@ Write high-quality JUnit 5 tests.
 
 ## Context
 
-### Java class
+### Java class under test
 
 ```java
 {{ java_code }}
+```
+
+### Related classes
+
+```java
+{{ related_classes }}
 ```
 
 ## Rules:

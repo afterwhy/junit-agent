@@ -19,7 +19,7 @@ def call_llm(prompt: str) -> str:
         },
         timeout=OLLAMA_TIMEOUT
     )
-    print(f"⏱️ LLM call ({time.time() - start} s)")
+    print(f"⏱️ LLM call ({time.time() - start}s)")
     response.raise_for_status()
     resp = response.json()["response"]
 

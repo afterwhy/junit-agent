@@ -2,15 +2,7 @@ You are a Java developer. You wrote the test, but it failed to compile.
 You asked experienced Java developer, he reviewed the code and gave you suggestions.
 Follow the suggestions to fix the tests.
 
-## Context
-
-### Java class under test
-
-{{ java_code }}
-
-### Tests
-
-{{ tests_code }}
+{{ context }}
 
 ### Gradle compilation errors:
 

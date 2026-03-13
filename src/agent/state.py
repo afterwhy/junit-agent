@@ -1,27 +1,29 @@
+from dataclasses import dataclass, field
 from pathlib import Path
-from typing import TypedDict, List, Optional
+
 from infra.gradle import GradleBuildOutcome
 
 
-class AgentState(TypedDict):
+@dataclass(frozen=True, slots=True)
+class AgentState:
     root_dir: Path
 
     java_code: str
+    related_classes: str
     class_name: str
     package: str
 
     prompt: str
-    tests_code: Optional[str]
+    tests_code: str | None = None
 
-    gradle_outcome: GradleBuildOutcome
-    gradle_output: Optional[str]
-    what_went_wrong: Optional[str]
+    gradle_outcome: GradleBuildOutcome | None = None
 
-    uncovered_methods: List[str]
+    uncovered_methods: list[str] = field(default_factory=list)
+    suggestions: str | None = None
+    gradle_output: str | None = None
+    what_went_wrong: str | None = None
+    quality_ok: bool = False
+    quality_report: str | None = None
+    llm_raw_response: str | None = None
 
-    quality_ok: bool
-    quality_report: str
-
-    suggestions: str
-
-    verbose: bool
+    verbose: bool = False

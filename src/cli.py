@@ -4,9 +4,9 @@ from pathlib import Path
 
 from agent.graph import build_agent
 from agent.state import AgentState
+from infra.context import collect_context
 from infra.fs import extract_package, find_project_root
-from infra.gradle import GradleBuildOutcome
-from prompts import render_prompt
+from prompts import render_prompt_raw
 
 
 def parse_args():
@@ -17,8 +17,6 @@ def parse_args():
 
 
 def main():
-    global SETTINGS
-
     args = parse_args()
 
     java_file = Path(args.java_file).resolve()
@@ -27,25 +25,16 @@ def main():
 
     print(f"Running junit agent on file {java_file}. Project root: {root_dir}")
 
-    state: AgentState = {
-        "root_dir": root_dir,  # Path('.').resolve(),
-        "java_code": java_code,
-        "class_name": java_file.stem,
-        "package": extract_package(java_code),
-
-        "prompt": render_prompt("initial.txt", java_code=java_code),
-        "tests_code": None,
-
-        "gradle_outcome": GradleBuildOutcome.SUCCESS,
-        "gradle_output": None,
-        "what_went_wrong": None,
-
-        "uncovered_methods": [],
-
-        "quality_ok": False,
-
-        "verbose": False
-    }
+    ctx = collect_context(root_dir, java_code)
+    related_classes_str = "\n\n".join(ctx.related_classes)
+    state: AgentState = AgentState(
+        root_dir=root_dir, # Path('.').resolve()
+        java_code=ctx.java_code,
+        related_classes=related_classes_str,
+        class_name=java_file.stem,
+        package=extract_package(java_code),
+        prompt=render_prompt_raw("initial.txt", java_code=java_code, related_classes=related_classes_str),
+    )
 
     agent = build_agent()
     agent.invoke(state)

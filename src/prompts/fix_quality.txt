@@ -1,15 +1,13 @@
 Improve the following JUnit 5 tests based on review feedback.
 
+{{ context }}
+
 ## Rules:
+
 {{ common_rules }}
 - NEVER return the same code as input
 - ALWAYS modify problematic parts
 
 ## Quality report
+
 {{ quality_report }}
-
-## Original tests
-{{ tests_code }}
-
-## Java class
-{{ java_code }}

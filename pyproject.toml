@@ -6,7 +6,7 @@ requires-python = ">=3.10"
 dependencies = [
     "langgraph",
     "langchain-core",
-    "requests",
+    "requests"
 ]
 
 [tool.pytest.ini_options]

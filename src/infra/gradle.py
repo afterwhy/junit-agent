@@ -35,17 +35,24 @@ def determine_gradle_build_outcome(output: str) -> GradleBuildOutcome:
 
 
 def run_gradle_tests(project_root: Path, package: str, classname: str, verbose: bool) -> GradleBuildResult:
+    full_classname = f"{package}.{classname}"
     result = subprocess.run(
         [
-            str(project_root / "gradlew.bat"),
+            str("gradlew.bat"),
             "--no-problems-report",
             "--console",
             "plain",
             "test",
+            "--tests",
+            f"{full_classname}Test",
+            "--daemon",
+            "--warning-mode",
+            "none"
         ],
         cwd=project_root,
         capture_output=True,
-        text=True
+        text=True,
+        shell=True,
     )
 
     output: str = result.stdout + "\n" + result.stderr

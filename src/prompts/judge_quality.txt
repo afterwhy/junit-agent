@@ -4,15 +4,7 @@ Your task is to evaluate the quality of JUnit 5 tests.
 
 Return STRICT JSON.
 
-## Context
-
-### Java class under test
-
-{{ java_code }}
-
-### Tests
-
-{{ tests_code }}
+{{ context }}
 
 ## Criteria
 

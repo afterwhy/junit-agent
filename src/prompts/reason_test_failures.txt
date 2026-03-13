@@ -3,15 +3,7 @@ Your less experienced colleague came to you with question why their tests are fa
 They provide you the jacoco html-report.
 Explain reasons to them.
 
-## Context
-
-### Java class under test
-
-{{ java_code }}
-
-### Tests
-
-{{ tests_code }}
+{{ context }}
 
 ### Html report
 
